@@ -545,3 +545,17 @@
 
 @keyframes sheet-in { from { opacity: .7; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes sheet-out { from { opacity: 1; transform: translateY(0); } to { opacity: .7; transform: translateY(18px); } }
+
+/* Route-aware dashboard shortcuts */
+.metric-card:active { transform: translateY(-1px) scale(.99); box-shadow: 0 4px 12px #29362f12; }
+.metric-card:focus-visible { outline: 3px solid #88a987; outline-offset: 3px; }
+.breadcrumb { display: flex; align-items: center; gap: 8px; }
+.breadcrumb-back { margin-right: 6px; padding: 5px 8px; border: 1px solid #e4e2d9; border-radius: 7px; color: #536557; background: #faf9f4; font: inherit; font-size: 10px; cursor: pointer; }
+.breadcrumb-back:hover { border-color: #cad6c7; background: #f1f4ed; }
+.breadcrumb-back:focus-visible { outline: 2px solid #88a987; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .metric-card:active { transform: none; } }
+.breadcrumb span { margin-inline: 0; }
+.drawer-back-button { margin-top: 8px; padding: 0; border: 0; color: #547158; background: transparent; font: inherit; font-size: 10px; font-weight: 650; cursor: pointer; }
+.drawer-back-button:hover { color: #334d37; text-decoration: underline; }
+.drawer-back-button:focus-visible { outline: 2px solid #88a987; outline-offset: 3px; border-radius: 2px; }
+@media (max-width: 560px) { .breadcrumb { gap: 5px; } .breadcrumb-back { padding: 4px 6px; font-size: 8px; white-space: nowrap; } }

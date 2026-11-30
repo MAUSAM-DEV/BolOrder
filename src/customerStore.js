@@ -29,6 +29,51 @@ export function updateCustomer(customers, id, form, now = new Date().toISOString
 export function searchCustomers(customers, query = '') {
   const term = norm(query); return customers.filter((customer) => !term || [customer.name, customer.phone, customer.notes].some((value) => norm(value).includes(term)));
 }
+export function matchCustomers(customers, query = '', { includeArchived = false } = {}) {
+  const term = norm(query);
+  if (!term) return [];
+  return customers.filter((customer) => (includeArchived || !customer.archived) && (norm(customer.name).includes(term) || term.includes(norm(customer.name))));
+}
+function editDistanceAtMostOne(left, right) {
+  if (Math.abs(left.length - right.length) > 1) return false;
+  let i = 0; let j = 0; let edits = 0;
+  while (i < left.length && j < right.length) {
+    if (left[i] === right[j]) { i += 1; j += 1; continue; }
+    edits += 1;
+    if (edits > 1) return false;
+    if (left.length > right.length) i += 1;
+    else if (right.length > left.length) j += 1;
+    else { i += 1; j += 1; }
+  }
+  return edits + Number(i < left.length || j < right.length) <= 1;
+}
+export function findCustomerCandidates(customers, query) {
+  const direct = matchCustomers(customers, query, { includeArchived: true });
+  if (direct.length) return direct;
+  const token = norm(query).split(' ')[0];
+  if (token.length < 4) return [];
+  return customers.filter((customer) => {
+    const firstName = norm(customer.name).split(' ')[0];
+    return firstName.length >= 4 && editDistanceAtMostOne(token, firstName);
+  });
+}
+export function setCustomerArchived(customers, id, archived, now = new Date().toISOString()) {
+  const nextArchived = Boolean(archived);
+  return customers.map((customer) => customer.id === id ? (Boolean(customer.archived) === nextArchived ? customer : { ...customer, archived: nextArchived, updatedAt: now }) : customer);
+}
+export function customerTransactionSummary(customer, orders, payments) {
+  const linkedOrders = orders.filter((order) => order.customerId === customer.id || norm(order.customer) === norm(customer.name));
+  const orderIds = new Set(linkedOrders.map((order) => order.id));
+  const linkedPayments = payments.filter((payment) => payment.customerId === customer.id || orderIds.has(payment.orderId));
+  return { linkedOrders, linkedPayments, canDelete: linkedOrders.length === 0 && linkedPayments.length === 0 };
+}
+export function deleteCustomer(customers, id, orders, payments) {
+  const customer = customers.find((item) => item.id === id);
+  if (!customer) return { customers, deleted: null, error: 'Customer was not found.' };
+  const history = customerTransactionSummary(customer, orders, payments);
+  if (!history.canDelete) return { customers, deleted: null, error: 'This customer has linked orders or payments. Archive the record to preserve its history.' };
+  return { customers: customers.filter((item) => item.id !== id), deleted: customer, error: null };
+}
 export function getCustomerSummary(customer, orders, payments) {
   const customerOrders = orders.filter((order) => order.customerId === customer.id || (!order.customerId && norm(order.customer) === norm(customer.name)));
   const active = customerOrders.filter((order) => (order.lifecycleState || order.status) !== 'Cancelled');
