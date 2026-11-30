@@ -102,7 +102,6 @@ function App() {
   const [quickCustomerOpen, setQuickCustomerOpen] = useState(false);
   const [quickCustomerForm, setQuickCustomerForm] = useState({ name: '', phone: '', notes: '' });
   const [micWarning, setMicWarning] = useState('');
-  const [micVisualiserAvailable, setMicVisualiserAvailable] = useState(false);
   const [filter, setFilter] = useState('Overview');
   const [draft, setDraft] = useState(null);
   const [transcript, setTranscript] = useState('');
@@ -136,6 +135,7 @@ function App() {
   const profileClosingRef = useRef(false);
   const recentOrderTimerRef = useRef(null);
   const readbackTimerRef = useRef(null);
+  const recognitionResultTimerRef = useRef(null);
   const readbackRunRef = useRef(0);
   const micStreamRef = useRef(null); const audioContextRef = useRef(null); const analyserRef = useRef(null); const micFrameRef = useRef(null); const micLevelRef = useRef(0); const micVisualRef = useRef(null);
   const voiceRunRef = useRef(0);
@@ -147,6 +147,7 @@ function App() {
   useEffect(() => { if (storageError) return; if (!writeDataSchemaVersion()) setStorageError('The local data version could not be saved. Existing data has been kept.'); }, [storageError]);
   useEffect(() => { document.title = `${APP_NAME} — orders, in hand`; }, []);
   useEffect(() => () => {
+    voiceRunRef.current += 1;
     recognitionRef.current?.stop();
     window.speechSynthesis?.cancel();
     stopMicrophoneVisualiser();
@@ -155,6 +156,7 @@ function App() {
     clearTimeout(profileCloseTimerRef.current);
     clearTimeout(recentOrderTimerRef.current);
     clearTimeout(readbackTimerRef.current);
+    clearTimeout(recognitionResultTimerRef.current);
   }, []);
   useEffect(() => {
     if (!toast) return undefined;
@@ -212,16 +214,22 @@ function App() {
   }
 
   async function startMicrophoneVisualiser(runId) {
-    if (!navigator.mediaDevices?.getUserMedia || typeof window.AudioContext === 'undefined') {
-      setMicVisualiserAvailable(false); setMicWarning('Live microphone levels are unavailable here; speech input can still work.'); return;
+    const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+    if (!navigator.mediaDevices?.getUserMedia || !AudioContextConstructor) {
+      setMicWarning('Live microphone levels are unavailable here; speech input can still work.'); return;
     }
+    let stream = null;
+    let context = null;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
-      if (runId !== voiceRunRef.current) { stream.getTracks().forEach((track) => track.stop()); return; }
-      const context = new window.AudioContext(); const analyser = context.createAnalyser(); analyser.fftSize = 256;
+      context = new AudioContextConstructor();
+      try { await context.resume(); } catch { /* Recognition can continue when live levels are unavailable. */ }
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      if (runId !== voiceRunRef.current) { stream.getTracks().forEach((track) => track.stop()); if (context.state !== 'closed') void context.close(); return; }
+      if (context.state === 'suspended') await context.resume();
+      const analyser = context.createAnalyser(); analyser.fftSize = 256;
       const source = context.createMediaStreamSource(stream); source.connect(analyser);
       micStreamRef.current = stream; audioContextRef.current = context; analyserRef.current = analyser;
-      setMicVisualiserAvailable(true); setMicWarning('');
+      setMicWarning('');
       const samples = new Uint8Array(analyser.fftSize);
       const readLevel = () => {
         if (runId !== voiceRunRef.current || !analyserRef.current) return;
@@ -234,7 +242,9 @@ function App() {
       };
       readLevel();
     } catch {
-      setMicVisualiserAvailable(false); setMicWarning('Microphone level access was unavailable; browser speech recognition may still work. No audio is recorded or saved.');
+      stream?.getTracks().forEach((track) => track.stop());
+      if (context && context.state !== 'closed') void context.close();
+      setMicWarning('Microphone level access was unavailable; browser speech recognition may still work. No audio is recorded or saved.');
     }
   }
 
@@ -341,7 +351,7 @@ function App() {
   function startListening(mode = 'new') {
     const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Recognition) { setVoiceError('Speech recognition is unavailable here. Type your order below and tap Create draft.'); setVoiceState('error'); return; }
-    stopMicrophoneVisualiser(); const runId = ++voiceRunRef.current; setMicVisualiserAvailable(false); setMicWarning('Requesting microphone access for live levels…');
+    stopMicrophoneVisualiser(); const runId = ++voiceRunRef.current; setMicWarning('Requesting microphone access for live levels…');
     window.speechSynthesis?.cancel();
     readbackRunRef.current += 1;
     clearTimeout(readbackTimerRef.current);
@@ -349,8 +359,10 @@ function App() {
     setVoiceError(''); setVoiceState('listening');
     const recognition = new Recognition(); recognition.lang = language; recognition.interimResults = true; recognition.continuous = false;
     recognitionRef.current = recognition;
+    clearTimeout(recognitionResultTimerRef.current);
     let finalText = '';
     recognition.onresult = (event) => {
+      if (runId !== voiceRunRef.current) return;
       let interim = '';
       for (let i = event.resultIndex; i < event.results.length; i++) { const part = event.results[i][0].transcript; if (event.results[i].isFinal) finalText += `${part} `; else interim += part; }
       const value = (finalText + interim).trim(); if (mode === 'correction') setCommand(value); else if (mode === 'command') setBusinessCommand(value); else setTranscript(value);
@@ -358,10 +370,10 @@ function App() {
         if (mode === 'command') { setVoiceState('processing'); handleBusinessCommand(finalText.trim()); setVoiceState('success'); return; }
         setVoiceState('processing');
         const result = createDraftFromText(finalText.trim(), mode === 'correction' ? 'correction' : 'new');
-        setTimeout(() => { setVoiceState('success'); if (mode !== 'correction') readBack(result); }, 250);
+        recognitionResultTimerRef.current = window.setTimeout(() => { recognitionResultTimerRef.current = null; if (mode !== 'correction') readBack(result); }, 250);
       }
     };
-    recognition.onerror = (event) => { if (runId === voiceRunRef.current) { setVoiceState('error'); stopMicrophoneVisualiser(); } setVoiceError(event.error === 'not-allowed' || event.error === 'service-not-allowed' ? 'Microphone access was denied. Allow it in your browser settings, or type your order below.' : event.error === 'no-speech' ? 'No speech heard. Try again or type your order.' : `Voice input stopped (${event.error}). You can still type your order.`); };
+    recognition.onerror = (event) => { if (runId !== voiceRunRef.current) return; voiceRunRef.current += 1; clearTimeout(recognitionResultTimerRef.current); recognitionResultTimerRef.current = null; setVoiceState('error'); stopMicrophoneVisualiser(); setVoiceError(event.error === 'not-allowed' || event.error === 'service-not-allowed' ? 'Microphone access was denied. Allow it in your browser settings, or type your order below.' : event.error === 'no-speech' ? 'No speech heard. Try again or type your order.' : `Voice input stopped (${event.error}). You can still type your order.`); };
     recognition.onend = () => { if (runId === voiceRunRef.current) { voiceRunRef.current += 1; stopMicrophoneVisualiser(); setVoiceState((state) => state === 'listening' ? 'idle' : state); } };
     try { recognition.start(); void startMicrophoneVisualiser(runId); } catch { voiceRunRef.current += 1; stopMicrophoneVisualiser(); setVoiceState('error'); setVoiceError('Could not start the microphone. Try again or type your order.'); }
   }

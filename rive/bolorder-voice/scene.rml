@@ -1,0 +1,105 @@
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="0:7" viewModelId="0:40" viewModelInstanceId="0:41" styleId="0:5" width="256" height="256" name="BolOrder Voice" id="0:2">
+        <LayoutComponentStyle name="Orb Artboard" id="0:5"/>
+
+        <Shape x="128" y="128" name="Breath Halo" id="0:70">
+            <Ellipse width="190" height="190" name="Path"/>
+            <Fill name="Fill"><SolidColor colorValue="263F7457" name="Soft green"/></Fill>
+        </Shape>
+        <Shape x="128" y="128" name="Outer Ring" id="0:71">
+            <Ellipse width="162" height="162" name="Path"/>
+            <Fill name="Fill"><SolidColor colorValue="FF718A74" name="Sage ring"/></Fill>
+        </Shape>
+        <Shape x="128" y="128" name="Shell" id="0:72">
+            <Ellipse width="144" height="144" name="Path"/>
+            <Fill name="Fill"><SolidColor colorValue="FFF0E5D0" name="Parchment shell" id="0:73"/></Fill>
+        </Shape>
+        <Shape x="128" y="128" name="Inner Orb" id="0:74">
+            <Ellipse width="114" height="114" name="Path"/>
+            <Fill name="Fill"><SolidColor colorValue="FF34473D" name="Deep sage" id="0:75"/></Fill>
+        </Shape>
+        <Shape x="128" y="128" name="Microphone" id="0:76">
+            <Rectangle width="17" height="45" originX="0.5" originY="0.5" cornerRadiusTL="9" cornerRadiusTR="9" cornerRadiusBL="9" cornerRadiusBR="9" name="Capsule"/>
+            <Fill name="Fill"><SolidColor colorValue="FFF9F6EE" name="Ivory"/></Fill>
+        </Shape>
+        <Shape x="128" y="145" name="Mic Cradle" id="0:77">
+            <Ellipse width="48" height="48" name="Path"/>
+            <Fill name="Fill"><SolidColor colorValue="00000000" name="Transparent"/></Fill>
+            <Stroke thickness="3" cap="round" join="round" name="Stroke"><SolidColor colorValue="FFF9F6EE" name="Ivory"/></Stroke>
+        </Shape>
+        <Shape x="128" y="174" name="Mic Stem" id="0:78">
+            <Rectangle width="3" height="15" originX="0.5" originY="0.5" cornerRadiusTL="2" cornerRadiusTR="2" cornerRadiusBL="2" cornerRadiusBR="2" name="Stem"/>
+            <Fill name="Fill"><SolidColor colorValue="FFF9F6EE" name="Ivory"/></Fill>
+        </Shape>
+        <Shape x="128" y="184" name="Mic Base" id="0:79">
+            <Rectangle width="22" height="3" originX="0.5" originY="0.5" cornerRadiusTL="2" cornerRadiusTR="2" cornerRadiusBL="2" cornerRadiusBR="2" name="Base"/>
+            <Fill name="Fill"><SolidColor colorValue="FFF9F6EE" name="Ivory"/></Fill>
+        </Shape>
+        <Shape x="128" y="128" name="Intensity Ring" id="0:80">
+            <Ellipse width="176" height="176" name="Path">
+                <DataBindContext sourcePathIds="0:40-0:43" propertyKey="16" converterId="0:60"/>
+            </Ellipse>
+            <Fill name="Fill"><SolidColor colorValue="00000000" name="Transparent"/></Fill>
+            <Stroke thickness="2" cap="round" join="round" name="Stroke"><SolidColor colorValue="66E4BE7C" name="Amber line"/></Stroke>
+        </Shape>
+
+        <StateMachine name="Voice State Machine" id="0:7">
+            <StateMachineLayer name="Voice phase" id="0:8">
+                <AnyState x="460" y="40">
+                    <StateTransition stateToId="0:12" duration="220"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:42" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:51"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:13" duration="120"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:42" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:52"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:14" duration="260"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:42" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:53"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:15" duration="180"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:42" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:54"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:16" duration="320"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:42" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:55"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:17" duration="240"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:42" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:56"/></TransitionViewModelCondition></StateTransition>
+                </AnyState>
+                <ExitState x="620" y="40"/>
+                <EntryState><StateTransition stateToId="0:12"/></EntryState>
+                <AnimationState x="80" y="40" animationId="0:20" id="0:12"/>
+                <AnimationState x="240" y="40" animationId="0:21" id="0:13"/>
+                <AnimationState x="240" y="150" animationId="0:22" id="0:14"/>
+                <AnimationState x="400" y="40" animationId="0:23" id="0:15"/>
+                <AnimationState x="400" y="150" animationId="0:24" id="0:16"/>
+                <AnimationState x="560" y="150" animationId="0:25" id="0:17"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation duration="84" loopValue="pingPong" name="Idle" id="0:20">
+            <KeyedObject objectId="0:70"><KeyedProperty propertyKey="16"><KeyFrameDouble value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.035" frame="84" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:73"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFF0E5D0"/><KeyFrameColor value="FFF0E5D0" frame="84"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="12" loopValue="pingPong" name="Listening" id="0:21">
+            <KeyedObject objectId="0:70"><KeyedProperty propertyKey="16"><KeyFrameDouble value="1.01" interpolationType="linear"/><KeyFrameDouble value="1.045" frame="12" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="17"><KeyFrameDouble value="1.01" interpolationType="linear"/><KeyFrameDouble value="1.045" frame="12" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:73"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFEBDDC2"/><KeyFrameColor value="FFEBDDC2" frame="12"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="72" loopValue="loop" name="Processing" id="0:22">
+            <KeyedObject objectId="0:71"><KeyedProperty propertyKey="15"><KeyFrameDouble value="0" interpolationType="linear"/><KeyFrameDouble value="6.2831855" frame="72" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:73"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFE5DCCF"/><KeyFrameColor value="FFE5DCCF" frame="72"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="54" loopValue="pingPong" name="Speaking" id="0:23">
+            <KeyedObject objectId="0:70"><KeyedProperty propertyKey="17"><KeyFrameDouble value="1" interpolationType="linear"/><KeyFrameDouble value="1.025" frame="54" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:73"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFF0E5D0"/><KeyFrameColor value="FFF0E5D0" frame="54"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="26" name="Success" id="0:24">
+            <KeyedObject objectId="0:70"><KeyedProperty propertyKey="16"><KeyFrameDouble value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.18" y1="0.72" x2="0.32" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.08" frame="13" interpolationType="cubic"><CubicEaseInterpolator x1="0.18" y1="0" x2="0.32" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="26" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:73"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFE0EADB"/><KeyFrameColor value="FFE0EADB" frame="26"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="24" name="Error" id="0:25">
+            <KeyedObject objectId="0:70"><KeyedProperty propertyKey="16"><KeyFrameDouble value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.97" frame="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.4" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="24" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:73"><KeyedProperty propertyKey="37"><KeyFrameColor value="FFEEDFD8"/><KeyFrameColor value="FFEEDFD8" frame="24"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <DataEnumCustom name="VoicePhase" id="0:50">
+        <DataEnumValue key="idle" value="Idle" id="0:51"/><DataEnumValue key="listening" value="Listening" id="0:52"/><DataEnumValue key="processing" value="Processing" id="0:53"/><DataEnumValue key="speaking" value="Speaking" id="0:54"/><DataEnumValue key="success" value="Success" id="0:55"/><DataEnumValue key="error" value="Error" id="0:56"/>
+    </DataEnumCustom>
+    <ViewModel defaultInstanceId="0:41" name="BolOrderVoice" id="0:40">
+        <ViewModelPropertyEnumCustom enumId="0:50" name="voiceState" id="0:42"/>
+        <ViewModelPropertyNumber name="microphoneIntensity" id="0:43"/>
+        <ViewModelInstance exports="true" name="Default" id="0:41">
+            <ViewModelInstanceEnum propertyValue="0:51" viewModelPropertyId="0:42"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
+        </ViewModelInstance>
+    </ViewModel>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="1.18" clampLower="true" clampUpper="true" name="Microphone response" id="0:60"/>
+</Rive>

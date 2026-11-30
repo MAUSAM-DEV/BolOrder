@@ -51,7 +51,7 @@ The app runs without `.env` and without API keys. `.env.example` contains only t
 
 Speech recognition support and language packs vary by browser. Recognition normally needs a secure context (HTTPS or `localhost`) and microphone permission. Web Speech Recognition may send audio to a browser vendor’s remote recognition service; BolOrder does not claim offline recognition. The app asks for microphone access after the seller starts voice capture, attempts to visualise the live level without routing microphone audio to speakers, stops tracks after recognition, and falls back to typed input if speech or visualisation is unavailable. Speech readback depends on the browser’s SpeechSynthesis implementation and installed voices. Hindi recognition quality depends on the selected browser’s Hindi support.
 
-The orb is a local Motion-based fallback. No Rive `.riv` asset is currently shipped, so BolOrder does not claim to render a Rive state machine. This avoids presenting a placeholder asset as a tested animation.
+The orb currently renders through Motion for React. The original Rive authoring source at `rive/bolorder-voice/scene.rml` defines six states and view-model properties for voice phase and microphone level, and passes the official Rive CLI verifier. This environment could not export and runtime-test a `.riv`: the CLI's local publish command requires a Rive login, and headless rendering cannot create a graphics context on this host. No fake `.riv` or unused Rive runtime is included. See [Rive's React runtime docs](https://rive.app/docs/runtimes/react/react) and [CLI command reference](https://rive.app/docs/cli/reference/commands) for the integration path once the asset can be exported and tested.
 
 ## Local data and privacy
 
