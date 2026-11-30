@@ -45,6 +45,9 @@ Use the sample data or a clearly labelled demo profile. Do not show real custome
 - [ ] Review `README.md`, `SUBMISSION.md`, `.env.example`, Docker/Nginx files and `.gitignore`; confirm no local `.env`, secrets, build output or dependencies are staged.
 - [ ] Record and review the three-minute walkthrough. Keep personal/customer data out of the recording.
 - [ ] Review the Scaler x Wispr Flow Round 2 rules and fill any current submission form fields manually.
-- [ ] Publish the repository and video yourself only after reviewing the final materials and competition requirements.
+- [x] Publish the source repository to GitHub: https://github.com/MAUSAM-DEV/BolOrder (default branch: `main`, final verified commit: `66b4a71`).
+- [ ] Record and review the three-minute walkthrough. Keep personal/customer data out of the recording.
+- [ ] Upload the demo video to YouTube (public or unlisted as permitted by the current competition rules).
+- [ ] Review the Scaler x Wispr Flow Round 2 requirements and complete the official submission form manually.
 
-No repository, video or competition submission has been published by this project workflow.
+**Current status (30 November 2026):** The BolOrder source repository is published on GitHub. The pitch deck and three-minute demo script are prepared separately. The demo video has not yet been recorded or uploaded, and the official competition submission form has not been submitted.
